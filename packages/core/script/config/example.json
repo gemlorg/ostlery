@@ -1,0 +1,50 @@
+{
+  "admin": "0x0000000000000000000000000000000000000000",
+  "governor": "0x0000000000000000000000000000000000000000",
+  "guardian": "0x0000000000000000000000000000000000000000",
+  "adminDelay": 432000,
+  "governorDelay": 172800,
+  "globalDebtCeiling": "1000000000000000000000000",
+  "distribution": {
+    "treasury": "0x0000000000000000000000000000000000000000",
+    "savingsShareBps": 8000,
+    "target": "10000000000000000000000",
+    "minDistribution": "100000000000000000000"
+  },
+  "peg": {
+    "asset": "0x0000000000000000000000000000000000000000",
+    "feed": {
+      "primary": "0x0000000000000000000000000000000000000000",
+      "primaryHeartbeat": 90000,
+      "fallback": "0x0000000000000000000000000000000000000000",
+      "fallbackHeartbeat": 0,
+      "minPrice": "500000000000000000",
+      "maxPrice": "1500000000000000000"
+    },
+    "feeInBps": 10,
+    "feeOutBps": 10,
+    "ceiling": "500000000000000000000000",
+    "minAssetPrice": "995000000000000000"
+  },
+  "markets": [
+    {
+      "collateral": "0x0000000000000000000000000000000000000000",
+      "feed": {
+        "primary": "0x0000000000000000000000000000000000000000",
+        "primaryHeartbeat": 3900,
+        "fallback": "0x0000000000000000000000000000000000000000",
+        "fallbackHeartbeat": 0,
+        "minPrice": "10000000000000000000",
+        "maxPrice": "100000000000000000000000"
+      },
+      "borrowLtvBps": 7500,
+      "liquidationLtvBps": 8000,
+      "penaltyBps": 1000,
+      "feePerSecond": "627937192491029810",
+      "debtCeiling": "500000000000000000000000",
+      "minDebt": "500000000000000000000",
+      "maxAuctionDebt": "100000000000000000000000",
+      "auction": {"startBps": 11000, "endBps": 5000, "keeperShareBps": 1000, "duration": 7200}
+    }
+  ]
+}
