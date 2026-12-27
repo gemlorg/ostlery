@@ -46,7 +46,8 @@ const abi = parseAbi([
 let anvil: ChildProcess;
 
 function forgeScript(pkg: string, args: string[], env: Record<string, string> = {}) {
-  const common = ['--rpc-url', rpcUrl, '--broadcast', '--private-key', privateKey];
+  // --slow: sent as one batch, anvil sometimes leaves a transaction in the pool and forge waits forever
+  const common = ['--rpc-url', rpcUrl, '--broadcast', '--slow', '--private-key', privateKey];
   execFileSync('forge', ['script', ...args, ...common], {
     cwd: `${packages}${pkg}`,
     env: { ...process.env, ...env },
