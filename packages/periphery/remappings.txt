@@ -1,0 +1,7 @@
+@ostlery/core/=../core/src/
+@ostlery/core-script/=../core/script/
+@ostlery/core-test/=../core/test/
+@openzeppelin/contracts/=../../lib/openzeppelin-contracts/contracts/
+@chainlink/contracts/=../../lib/chainlink-brownie-contracts/contracts/
+solady/=../../lib/solady/src/
+forge-std/=../../lib/forge-std/src/

@@ -1,0 +1,39 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["../../lib"]
+allow_paths = ["../../lib", "../core"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+fs_permissions = [
+  { access = "read", path = "../core/deployments" },
+  { access = "read-write", path = "./deployments" },
+]
+
+[profile.default.fuzz]
+runs = 512
+
+[profile.default.invariant]
+runs = 64
+depth = 64
+fail_on_revert = false
+
+[profile.ci.fuzz]
+runs = 5000
+
+[profile.ci.invariant]
+runs = 256
+depth = 128
+
+[fmt]
+line_length = 110
+number_underscore = "thousands"
+bracket_spacing = false
+
+[lint]
+exclude_lints = ["mixed-case-function", "mixed-case-variable", "screaming-snake-case-immutable", "unsafe-typecast"]
