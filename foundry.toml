@@ -1,0 +1,17 @@
+# Only for coverage and editors. `forge coverage` cannot read libraries that sit outside the project root, so it runs
+# from here over packages/core. Build and test from the packages.
+[profile.default]
+src = "packages/core/src"
+test = "packages/core/test"
+script = "packages/core/script"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+
+[profile.default.invariant]
+runs = 64
+depth = 64

@@ -1,0 +1,30 @@
+{
+  "name": "ostlery",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/keeper"
+  ],
+  "scripts": {
+    "build": "npm run build:core && npm run build:periphery",
+    "build:core": "cd packages/core && forge build",
+    "build:periphery": "cd packages/periphery && forge build",
+    "test": "npm run test:core && npm run test:periphery && npm run test:keeper",
+    "test:core": "cd packages/core && forge test",
+    "test:periphery": "cd packages/periphery && forge test",
+    "test:keeper": "npm test --workspace packages/keeper",
+    "test:e2e": "npm run test:e2e --workspace packages/keeper",
+    "coverage": "forge coverage --no-match-coverage '(test|script|deprecated)/'",
+    "lint": "npm run lint:sol && npm run lint:ts",
+    "lint:sol": "solhint 'packages/{core,periphery}/src/**/*.sol' && cd packages/core && forge fmt --check src script test && cd ../periphery && forge fmt --check src script test",
+    "lint:ts": "prettier --check 'packages/keeper/{src,test}/**/*.ts' && npm run typecheck --workspace packages/keeper",
+    "fmt": "prettier --write 'packages/keeper/{src,test}/**/*.ts' && cd packages/core && forge fmt src script test && cd ../periphery && forge fmt src script test"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2",
+    "solhint": "6.0.1"
+  }
+}

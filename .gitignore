@@ -1,0 +1,16 @@
+node_modules/
+out/
+cache/
+broadcast/
+coverage/
+lcov.info
+
+# local deployments
+packages/*/deployments/31337.json
+
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
